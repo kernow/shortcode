@@ -24,7 +24,11 @@ class Shortcode::TemplateBinding
 
   def map_attributes(attributes)
     hash = {}
-    attributes.each { |o| hash[o[:key].to_sym] = o[:value] }
+    attributes.each do |attribute|
+      # Parslet returns an empty array when the value matches zero characters.
+      value = attribute[:value]
+      hash[attribute[:key].to_sym] = value == [] ? "" : value
+    end
     hash
   end
 

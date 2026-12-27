@@ -31,6 +31,11 @@ describe Shortcode do
     it "converts into html" do
       expect(shortcode.process(simple_quote).delete("\n")).to eq(simple_quote_output)
     end
+
+    it "passes empty quoted attributes to the template as empty strings" do
+      configuration.templates = { quote: "<%= @attributes[:name].inspect %>" }
+      expect(shortcode.process('[quote name=""]Body text[/quote]')).to eq('""')
+    end
   end
 
   describe "configuration" do
